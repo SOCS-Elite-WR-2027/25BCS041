@@ -1,6 +1,28 @@
-# Changelog
+﻿# Changelog
 
 All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+
+---
+
+## [f5663f2] - 2026-12-21 23:01:38 IST
+
+- **Progression**: `067b642` --> `f5663f2`
+- **Old Commit Hash**: `067b642`
+- **New Commit Hash**: `f5663f2`
+- **Timestamp (IST)**: `2026-12-21 23:01:38 IST`
+- **Commit Message**: `docs: add baseline audit note`
+
+### Progression Summary
+Added `BASELINE_AUDIT.md` documenting the Step 1 CalmCampus template audit with no app code changes.
+Recorded the confirmed working layout (nested `test-app/`, Flutter project in `test-app/Source-Code/`) and repo/remote state.
+Captured tool-check results: git/python/opencode present, Flutter installed to `C:\src\flutter` (3.50.3), adb missing.
+Noted risks/open items (confirm existing IMPLEMENTATION_PLAN.md reuse, Android tooling gap) without adding secrets or artifacts.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` at audit time; only `.gitkeep` was present and no `.log` session file existed.
+No keylogger evidence could be cross-checked against commit `f5663f2` because no keystroke log was recorded.
+The committed change is limited to `BASELINE_AUDIT.md` (documentation only), matching the requested baseline-audit action.
+No secrets, APK/AAB binaries, or fabricated logs/screenshots were included in this checkpoint.
 
 ---
 
@@ -67,3 +89,4 @@ Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
 
 ---
+
