@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [05c4040] - 2026-12-22 00:00:52 IST
+
+- **Progression**: `e6eac4d` --> `8f19bc9` --> `05c4040`
+- **Old Commit Hash**: `e6eac4d` (changelog commit: `8f19bc9`)
+- **New Commit Hash**: `05c4040`
+- **Timestamp (IST)**: `2026-12-22 00:00:52 IST`
+- **Commit Message**: `feat(m1): add CalmCampus Material 3 shell and home hub`
+
+### Progression Summary
+Added Material 3 light/dark themes, app strings, five-tab NavigationBar shell, Home hub, placeholder tab surfaces, and a theme toggle.
+Added shared_preferences dependency and updated the widget test to verify the shell renders.
+Verified with flutter analyze (no issues), flutter test (all passed), and a real Chrome capture saved to assets/screenshots/01-home-shell.png.
+Screenshot 01-home-shell.png shows the working Home hub and navigation shell for milestone M1.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 05c4040 because no keystroke session log was recorded.
+The commit adds M1 shell/theme code plus the referenced screenshot 01-home-shell.png and matches the requested milestone action.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [e6eac4d] - 2026-12-21 23:21:00 IST
 
 - **Progression**: `039f829` --> `54c704f` --> `e6eac4d`
@@ -88,4 +110,6 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
+
 
