@@ -5,6 +5,7 @@ import 'core/constants/nav_items.dart';
 import 'core/theme/app_theme.dart';
 import 'data/storage/local_store.dart';
 import 'data/storage/shared_prefs_store.dart';
+import 'features/booking/booking_hub_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/privacy/privacy_screen.dart';
 import 'state/app_state.dart';
@@ -67,11 +68,7 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
             onLibraryTap: () => _setIndex(3),
             onResourceTap: () => _setIndex(3),
           ),
-          const PlaceholderTabScreen(
-            title: 'Anonymous booking',
-            message: 'Browse campus counsellors and tele-therapists, then place a discreet request using an alias.',
-            icon: Icons.calendar_month_outlined,
-          ),
+          BookingHubScreen(state: _state),
           const PlaceholderTabScreen(
             title: 'Mood check-in',
             message: 'Log how you feel with a private daily check-in and see your recent mood trend.',
