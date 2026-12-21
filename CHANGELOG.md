@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [62bf5b8] - 2026-12-22 00:40:33 IST
+
+- **Progression**: `05c4040` --> `e901f9c` --> `62bf5b8`
+- **Old Commit Hash**: `05c4040` (changelog commit: `e901f9c`)
+- **New Commit Hash**: `62bf5b8`
+- **Timestamp (IST)**: `2026-12-22 00:40:33 IST`
+- **Commit Message**: `feat(m2): add offline data store and discreet home dashboard`
+
+### Progression Summary
+Added offline-first models, seed catalogue, LocalStore/SharedPrefsStore persistence, and AppState for aliases, moods, requests, bookmarks, Discreet Mode, and theme.
+Wired the Home dashboard to show alias greeting, quick mood save, active request card, featured resource, and helpline sheet, with Privacy controls for alias/theme/discreet labels/data wipe.
+Verified with flutter analyze (no issues) and flutter test (all passed); real Chrome capture saved to assets/screenshots/02-home-dashboard.png after confirming Chrome was foreground.
+Screenshot 02-home-dashboard.png documents the working M2 Home dashboard; no fabricated or stale capture was used.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 62bf5b8 because no keystroke session log was recorded.
+The commit adds M2 offline persistence/discreet dashboard code plus the referenced screenshot 02-home-dashboard.png and matches the requested milestone action.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [05c4040] - 2026-12-22 00:00:52 IST
 
 - **Progression**: `e6eac4d` --> `8f19bc9` --> `05c4040`
@@ -110,6 +132,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
