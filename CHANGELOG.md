@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3081d6c] - 2026-12-22 00:58:02 IST
+
+- **Progression**: `62bf5b8` --> `6aaf97e` --> `3081d6c`
+- **Old Commit Hash**: `62bf5b8` (changelog commit: `6aaf97e`)
+- **New Commit Hash**: `3081d6c`
+- **Timestamp (IST)**: `2026-12-22 00:58:02 IST`
+- **Commit Message**: `feat(m3): add anonymous booking flow and request management`
+
+### Progression Summary
+Added BookingHubScreen with All/Campus/Tele-therapy and specialty filters, CounsellorCard, AnonymousRequestSheet, and BookingConfirmationScreen with generated CC-#### reference codes.
+Added MyRequestsView with locally persisted cancel action and wired the Book tab; added booking flow and SessionRequest JSON round-trip tests.
+Verified with flutter analyze (no issues) and flutter test (all passed); real Chrome capture via DevTools saved to assets/screenshots/03-anonymous-booking.png after verifying the Book tab.
+Temporarily opened the Book tab for capture, reverted the initial tab to Home, and re-ran analyze/test; screenshot 03-anonymous-booking.png documents M3.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 3081d6c because no keystroke session log was recorded.
+The commit adds M3 anonymous booking code plus the referenced screenshot 03-anonymous-booking.png and matches the requested milestone action.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [62bf5b8] - 2026-12-22 00:40:33 IST
 
 - **Progression**: `05c4040` --> `e901f9c` --> `62bf5b8`
@@ -132,6 +154,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
