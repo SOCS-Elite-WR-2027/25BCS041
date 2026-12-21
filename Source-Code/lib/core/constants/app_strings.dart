@@ -21,4 +21,16 @@
   static const helplineBody = 'If you feel unsafe or in crisis, contact a trusted local helpline right now.';
   static const viewHelplines = 'View helplines';
   static const comingNext = 'More features are coming in the next milestones.';
+
+  static const greeting = 'Hello,';
+  static const activeAppointment = 'Active appointment';
+  static const noActiveAppointment = 'No active appointment';
+  static const noActiveAppointmentHint = 'When you make a discreet request, its neutral summary will appear here.';
+  static const featuredResource = 'Featured for you';
+  static const featuredHint = 'A short read you can fit into a busy day.';
+  static const readResource = 'Read resource';
+  static const quickMood = 'How are you right now?';
+  static const moodSaved = 'Mood saved privately';
+  static const discreetOn = 'Discreet labels are on';
+  static const discreetOff = 'Discreet labels are off';
 }
