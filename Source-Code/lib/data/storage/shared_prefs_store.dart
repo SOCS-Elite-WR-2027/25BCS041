@@ -1,0 +1,2 @@
+﻿// SharedPreferences LocalStore implementation (skeleton).
+

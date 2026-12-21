@@ -1,0 +1,2 @@
+﻿// Resource detail screen (skeleton).
+

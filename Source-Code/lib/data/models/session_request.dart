@@ -1,0 +1,2 @@
+﻿// SessionRequest model (skeleton).
+

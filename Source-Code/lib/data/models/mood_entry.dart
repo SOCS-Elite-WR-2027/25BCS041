@@ -1,0 +1,2 @@
+﻿// MoodEntry model (skeleton).
+

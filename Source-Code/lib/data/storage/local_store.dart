@@ -1,0 +1,2 @@
+﻿// LocalStore interface (skeleton).
+

@@ -1,0 +1,2 @@
+﻿// Booking hub screen (skeleton).
+

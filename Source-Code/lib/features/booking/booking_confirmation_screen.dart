@@ -1,0 +1,2 @@
+﻿// Booking confirmation screen (skeleton).
+

@@ -1,0 +1,2 @@
+﻿// Privacy screen (skeleton).
+

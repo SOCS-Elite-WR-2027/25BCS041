@@ -1,0 +1,2 @@
+﻿// Counsellor model (skeleton).
+

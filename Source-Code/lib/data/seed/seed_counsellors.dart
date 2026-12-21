@@ -1,0 +1,2 @@
+﻿// Seed counsellor data (skeleton).
+

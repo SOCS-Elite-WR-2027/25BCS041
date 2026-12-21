@@ -1,0 +1,2 @@
+﻿// Privacy controller (skeleton).
+

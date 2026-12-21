@@ -1,0 +1,2 @@
+﻿// Resource card widget (skeleton).
+

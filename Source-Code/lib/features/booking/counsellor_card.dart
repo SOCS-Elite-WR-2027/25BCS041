@@ -1,0 +1,2 @@
+﻿// Counsellor card widget (skeleton).
+

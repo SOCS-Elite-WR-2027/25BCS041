@@ -1,0 +1,2 @@
+﻿// Mood trend card (skeleton).
+

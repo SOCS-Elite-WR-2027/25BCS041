@@ -1,0 +1,2 @@
+﻿// PrivacySettings model (skeleton).
+

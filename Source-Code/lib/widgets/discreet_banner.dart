@@ -1,0 +1,2 @@
+﻿// Discreet banner widget (skeleton).
+

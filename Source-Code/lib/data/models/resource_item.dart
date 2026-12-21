@@ -1,0 +1,2 @@
+﻿// ResourceItem model (skeleton).
+
