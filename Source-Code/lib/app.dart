@@ -8,9 +8,9 @@ import 'data/storage/shared_prefs_store.dart';
 import 'features/booking/booking_hub_screen.dart';
 import 'features/checkin/checkin_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/library/library_screen.dart';
 import 'features/privacy/privacy_screen.dart';
 import 'state/app_state.dart';
-import 'widgets/empty_state_view.dart';
 
 class CalmCampusApp extends StatefulWidget {
   final LocalStore? store;
@@ -24,6 +24,7 @@ class CalmCampusApp extends StatefulWidget {
 class _CalmCampusAppState extends State<CalmCampusApp> {
   late final AppState _state;
   int _index = 0;
+  String? _libraryResourceId;
 
   @override
   void initState() {
@@ -38,7 +39,19 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
     super.dispose();
   }
 
-  void _setIndex(int value) => setState(() => _index = value);
+  void _setIndex(int value) {
+    setState(() {
+      _index = value;
+      if (value != 3) _libraryResourceId = null;
+    });
+  }
+
+  void _openResource(String resourceId) {
+    setState(() {
+      _index = 3;
+      _libraryResourceId = resourceId;
+    });
+  }
 
   Future<void> _cycleTheme() async {
     final current = _state.settings.themeMode;
@@ -67,15 +80,11 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
             onBookTap: () => _setIndex(1),
             onCheckInTap: () => _setIndex(2),
             onLibraryTap: () => _setIndex(3),
-            onResourceTap: () => _setIndex(3),
+            onResourceTap: () => _openResource('r1'),
           ),
           BookingHubScreen(state: _state),
           CheckInScreen(state: _state),
-          const PlaceholderTabScreen(
-            title: 'Resource library',
-            message: 'Find practical guides on stress, relationships, sleep, and self-care.',
-            icon: Icons.menu_book_outlined,
-          ),
+          LibraryScreen(state: _state, initialResourceId: _libraryResourceId),
           PrivacyScreen(state: _state),
         ];
 

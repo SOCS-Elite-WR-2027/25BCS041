@@ -30,7 +30,7 @@
       case 'sleep':
         return 'Sleep';
       case 'academic':
-        return 'Study';
+        return 'Academic';
       case 'mindfulness':
         return 'Mindfulness';
       default:
