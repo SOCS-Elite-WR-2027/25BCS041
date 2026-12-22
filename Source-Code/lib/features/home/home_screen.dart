@@ -1,19 +1,12 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_strings.dart';
+import '../../core/constants/mood_options.dart';
 import '../../data/models/mood_entry.dart';
 import '../../data/models/session_request.dart';
 import '../../data/seed/seed_resources.dart';
 import '../../state/app_state.dart';
 import '../../widgets/helpline_sheet.dart';
-
-const moodLabels = <int, String>{
-  1: 'Very low',
-  2: 'Low',
-  3: 'Okay',
-  4: 'Good',
-  5: 'Great',
-};
 
 class HomeScreen extends StatefulWidget {
   final AppState state;
