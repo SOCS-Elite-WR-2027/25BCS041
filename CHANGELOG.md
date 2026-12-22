@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0ff9687] - 2026-12-22 11:57:22 IST
+
+- **Progression**: `48036dd` --> `c5a6ba6` --> `0ff9687`
+- **Old Commit Hash**: `48036dd` (changelog commit: `c5a6ba6`)
+- **New Commit Hash**: `0ff9687`
+- **Timestamp (IST)**: `2026-12-22 11:57:22 IST`
+- **Commit Message**: `docs(screenshots): add mobile web preview capture`
+
+### Progression Summary
+Added a real Chrome mobile-sized web preview screenshot of the CalmCampus home screen (localhost:8080) as an optional extra capture.
+Captured with Chrome foreground confirmed (CalmCampus - Google Chrome) at 514x882; discarded earlier dark/blank mobile capture attempts.
+No app code changed; this commit only adds the screenshot asset.
+No tests/analyze required for this asset-only capture.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 0ff9687 because no keystroke session log was recorded.
+The commit adds only the referenced screenshot 07-mobile-view.png and matches the requested mobile preview capture.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [48036dd] - 2026-12-22 11:06:45 IST
 
 - **Progression**: `19ca6a5` --> `6f3f1b8` --> `48036dd`
@@ -220,6 +242,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
