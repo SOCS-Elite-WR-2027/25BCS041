@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [48036dd] - 2026-12-22 11:06:45 IST
+
+- **Progression**: `19ca6a5` --> `6f3f1b8` --> `48036dd`
+- **Old Commit Hash**: `19ca6a5` (changelog commit: `6f3f1b8`)
+- **New Commit Hash**: `48036dd`
+- **Timestamp (IST)**: `2026-12-22 11:06:45 IST`
+- **Commit Message**: `feat(m6): add privacy controls and discreet polish`
+
+### Progression Summary
+Added PrivacyScreen controls for Discreet Mode, local app-lock placeholder, theme selection, alias regeneration, crisis contacts, and clear-all-local-data confirmation with about/credits.
+Added AppLockScreen and persisted appLockEnabled in settings/state; wired launch lock gate in app shell and added privacy/discreet widget tests.
+Verified with flutter analyze (no issues) and flutter test (all passed); real Chrome capture saved to assets/screenshots/06-privacy-settings.png after confirming foreground.
+Temporarily opened Privacy tab for capture then reverted initial tab to Home; discarded a bad blank CDP capture and restored 05-resource-library.png.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 48036dd because no keystroke session log was recorded.
+The commit adds M6 privacy/discreet polish code plus the referenced screenshot 06-privacy-settings.png and matches the requested milestone action.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [19ca6a5] - 2026-12-22 10:12:01 IST
 
 - **Progression**: `5e0a541` --> `79b7be6` --> `19ca6a5`
@@ -198,6 +220,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
