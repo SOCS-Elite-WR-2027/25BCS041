@@ -9,6 +9,7 @@ import 'features/booking/booking_hub_screen.dart';
 import 'features/checkin/checkin_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/library/library_screen.dart';
+import 'features/privacy/app_lock_screen.dart';
 import 'features/privacy/privacy_screen.dart';
 import 'state/app_state.dart';
 
@@ -25,6 +26,7 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
   late final AppState _state;
   int _index = 0;
   String? _libraryResourceId;
+  bool _unlocked = false;
 
   @override
   void initState() {
@@ -74,6 +76,7 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
     return AnimatedBuilder(
       animation: _state,
       builder: (context, _) {
+        final locked = _state.initialized && _state.settings.appLockEnabled && !_unlocked;
         final screens = <Widget>[
           HomeScreen(
             state: _state,
@@ -95,47 +98,56 @@ class _CalmCampusAppState extends State<CalmCampusApp> {
           darkTheme: AppTheme.dark,
           themeMode: _state.themeMode,
           home: Scaffold(
-            appBar: AppBar(
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(AppStrings.appName),
-                  Text(
-                    AppStrings.tagline,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+            appBar: locked
+                ? null
+                : AppBar(
+                    title: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(AppStrings.appName),
+                        Text(
+                          AppStrings.tagline,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
+                    actions: [
+                      IconButton(
+                        tooltip: 'Change theme',
+                        onPressed: _cycleTheme,
+                        icon: Icon(_themeIcon),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                   ),
-                ],
-              ),
-              actions: [
-                IconButton(
-                  tooltip: 'Change theme',
-                  onPressed: _cycleTheme,
-                  icon: Icon(_themeIcon),
-                ),
-                const SizedBox(width: 8),
-              ],
-            ),
             body: !_state.initialized
                 ? const Center(child: CircularProgressIndicator())
-                : AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: KeyedSubtree(key: ValueKey(_index), child: screens[_index]),
+                : locked
+                    ? AppLockScreen(
+                        aliasCode: _state.settings.aliasCode,
+                        onUnlock: () => setState(() => _unlocked = true),
+                      )
+                    : AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 220),
+                        child: KeyedSubtree(key: ValueKey(_index), child: screens[_index]),
+                      ),
+            bottomNavigationBar: locked
+                ? null
+                : NavigationBar(
+                    selectedIndex: _index,
+                    onDestinationSelected: _setIndex,
+                    destinations: [
+                      for (final item in appNavItems)
+                        NavigationDestination(
+                          icon: Icon(item.icon),
+                          selectedIcon: Icon(item.selectedIcon),
+                          label: item.label,
+                        ),
+                    ],
                   ),
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: _index,
-              onDestinationSelected: _setIndex,
-              destinations: [
-                for (final item in appNavItems)
-                  NavigationDestination(
-                    icon: Icon(item.icon),
-                    selectedIcon: Icon(item.selectedIcon),
-                    label: item.label,
-                  ),
-              ],
-            ),
           ),
         );
       },

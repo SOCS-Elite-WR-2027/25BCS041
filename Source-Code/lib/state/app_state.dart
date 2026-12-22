@@ -65,6 +65,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setAppLockEnabled(bool enabled) async {
+    _settings = _settings.copyWith(appLockEnabled: enabled);
+    await _persistSettings();
+    notifyListeners();
+  }
+
   Future<void> setThemeMode(String mode) async {
     _settings = _settings.copyWith(themeMode: mode);
     await _persistSettings();

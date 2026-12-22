@@ -3,12 +3,14 @@
 class PrivacySettings {
   final String aliasCode;
   final bool discreetModeEnabled;
+  final bool appLockEnabled;
   final String themeMode;
   final List<String> bookmarkedResourceIds;
 
   const PrivacySettings({
     required this.aliasCode,
     required this.discreetModeEnabled,
+    required this.appLockEnabled,
     required this.themeMode,
     required this.bookmarkedResourceIds,
   });
@@ -16,6 +18,7 @@ class PrivacySettings {
   factory PrivacySettings.initial(String aliasCode) => PrivacySettings(
         aliasCode: aliasCode,
         discreetModeEnabled: false,
+        appLockEnabled: false,
         themeMode: 'system',
         bookmarkedResourceIds: const <String>[],
       );
@@ -23,6 +26,7 @@ class PrivacySettings {
   Map<String, dynamic> toJson() => {
         'aliasCode': aliasCode,
         'discreetModeEnabled': discreetModeEnabled,
+        'appLockEnabled': appLockEnabled,
         'themeMode': themeMode,
         'bookmarkedResourceIds': bookmarkedResourceIds,
       };
@@ -32,6 +36,7 @@ class PrivacySettings {
   factory PrivacySettings.fromJson(Map<String, dynamic> json) => PrivacySettings(
         aliasCode: json['aliasCode'] as String,
         discreetModeEnabled: json['discreetModeEnabled'] as bool? ?? false,
+        appLockEnabled: json['appLockEnabled'] as bool? ?? false,
         themeMode: json['themeMode'] as String? ?? 'system',
         bookmarkedResourceIds:
             List<String>.from(json['bookmarkedResourceIds'] as List? ?? const []),
@@ -40,12 +45,14 @@ class PrivacySettings {
   PrivacySettings copyWith({
     String? aliasCode,
     bool? discreetModeEnabled,
+    bool? appLockEnabled,
     String? themeMode,
     List<String>? bookmarkedResourceIds,
   }) {
     return PrivacySettings(
       aliasCode: aliasCode ?? this.aliasCode,
       discreetModeEnabled: discreetModeEnabled ?? this.discreetModeEnabled,
+      appLockEnabled: appLockEnabled ?? this.appLockEnabled,
       themeMode: themeMode ?? this.themeMode,
       bookmarkedResourceIds: bookmarkedResourceIds ?? this.bookmarkedResourceIds,
     );

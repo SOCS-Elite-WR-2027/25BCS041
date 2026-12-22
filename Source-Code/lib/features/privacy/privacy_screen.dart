@@ -1,5 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/app_strings.dart';
 import '../../state/app_state.dart';
 import '../../widgets/helpline_sheet.dart';
 
@@ -102,6 +103,16 @@ class PrivacyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Card(
+            child: SwitchListTile(
+              value: settings.appLockEnabled,
+              onChanged: state.setAppLockEnabled,
+              secondary: Icon(Icons.lock_outline, color: scheme.primary),
+              title: const Text('App lock placeholder'),
+              subtitle: const Text('Show a local lock screen on launch (no password, on-device only).'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -161,9 +172,37 @@ class PrivacyScreen extends StatelessWidget {
               onTap: () => _confirmClear(context),
             ),
           ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.info_outline, color: scheme.primary),
+                      const SizedBox(width: 8),
+                      Text('About CalmCampus', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    '${AppStrings.appName} is a confidential, offline-first student support prototype. It helps students check in, explore resources, and create anonymous counselling requests without accounts or personal identifiers.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Credits: Built with Flutter & Material 3. Sample campus contacts are placeholders until configured by an institution.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           Text(
-            'CalmCampus stores data locally only. Helpline entries are sample placeholders until campus contacts are configured.',
+            'CalmCampus stores data locally only. Bookings are saved on this device for demo/offline use.',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),
