@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [19ca6a5] - 2026-12-22 10:12:01 IST
+
+- **Progression**: `5e0a541` --> `79b7be6` --> `19ca6a5`
+- **Old Commit Hash**: `5e0a541` (changelog commit: `79b7be6`)
+- **New Commit Hash**: `19ca6a5`
+- **Timestamp (IST)**: `2026-12-22 10:12:01 IST`
+- **Commit Message**: `feat(m5): add resource library search and reader`
+
+### Progression Summary
+Added LibraryScreen with live search, category chips (Stress/Relationships/Sleep/Academic/Mindfulness), Saved filter, and bookmark-aware resource cards.
+Added ResourceDetailScreen with takeaways, readable content, guided grounding/breathing steps, and a 1-minute start/pause/reset timer; wired Library tab and home resource entry.
+Verified with flutter analyze (no issues) and flutter test (all passed); real Chrome window capture saved to assets/screenshots/05-resource-library.png (bad blank CDP capture discarded).
+Temporarily opened Library for capture, reverted the initial tab to Home, and re-ran analyze/test; screenshot 05-resource-library.png documents M5.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed.
+No keylogger evidence could be cross-checked against commit 19ca6a5 because no keystroke session log was recorded.
+The commit adds M5 resource library/reader code plus the referenced screenshot 05-resource-library.png and matches the requested milestone action.
+No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [5e0a541] - 2026-12-22 09:34:22 IST
 
 - **Progression**: `3081d6c` --> `4b09ee5` --> `5e0a541`
@@ -176,6 +198,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
