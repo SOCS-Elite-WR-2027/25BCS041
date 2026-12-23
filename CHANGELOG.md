@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3d7e701] - 2026-12-23 15:47:21 IST
+
+- **Progression**: `6952272` --> `a52a495` --> `3d7e701`
+- **Old Commit Hash**: `6952272` (changelog commit: `a52a495`)
+- **New Commit Hash**: `3d7e701`
+- **Timestamp (IST)**: `2026-12-23 15:47:21 IST`
+- **Commit Message**: `fix(booking): clarify anonymous demo flow and pin submit action`
+
+### Progression Summary
+Clarified anonymous booking demo flow (no name/email/mobile/student ID). Pinned Submit discreet request so it stays visible on small screens; added confirmation details for how to attend/contact (demo vs real deployment); updated booking test. flutter analyze and flutter test passed.
+
+### Keylogger Report
+Checked setup/keylogger/Windows/logs/ during this checkpoint; only .gitkeep was present and no .log session file existed. No keylogger evidence could be cross-checked against commit 3d7e701 because no keystroke session log was recorded. No secrets, APK/AAB binaries, or fabricated logs were added.
+
+---
+
 ## [6952272] - 2026-12-22 12:33:46 IST
 
 - **Progression**: `0ff9687` --> `13bcdeb` --> `6952272`
@@ -264,6 +280,7 @@ No keylog entries exist to cross-check against commit 7433f85 (IMPLEMENTATION_PL
 Start the keylogger in setup/keylogger/Windows/ before future coding sessions if session log verification is desired.
 
 ---
+
 
 
 
