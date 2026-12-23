@@ -97,6 +97,48 @@ class BookingConfirmationScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
+                        Icon(Icons.info_outline, size: 18, color: scheme.primary),
+                        const SizedBox(width: 8),
+                        Text(
+                          'How to attend / contact (demo)',
+                          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      request.sessionMode == 'In person'
+                          ? '? Show this reference code at the campus counselling desk at your selected time.'
+                          : request.sessionMode == 'Video'
+                              ? '? Demo app: no real video link is sent. In a real deployment, the counsellor would share a secure meeting link for this reference code.'
+                              : request.sessionMode == 'Audio'
+                                  ? '? Demo app: no real call is placed. In a real deployment, you would receive call/join instructions for this reference code.'
+                                  : '? Demo app: no real chat is started. In a real deployment, you would receive a secure chat link for this reference code.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.45),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '? No phone/email is collected. This prototype saves requests only on this device; the reference code is your anonymous ID.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.45),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '? See this confirmation later: Book tab > My Requests.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.45),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
                         Icon(Icons.lock_outline, size: 18, color: scheme.primary),
                         const SizedBox(width: 8),
                         Text(
@@ -106,9 +148,9 @@ class BookingConfirmationScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Text('• Keep this reference code somewhere private.'),
-                    const Text('• Your alias is not linked to your name or student ID.'),
-                    const Text('• You can cancel this request from My Requests at any time.'),
+                    const Text('? Keep this reference code somewhere private.'),
+                    const Text('? Your alias is not linked to your name or student ID.'),
+                    const Text('? You can cancel this request from My Requests at any time.'),
                   ],
                 ),
               ),

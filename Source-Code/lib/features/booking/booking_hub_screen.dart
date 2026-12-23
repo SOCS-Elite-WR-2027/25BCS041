@@ -96,6 +96,37 @@ class _BookingHubScreenState extends State<BookingHubScreen> {
                   height: 1.4,
                 ),
           ),
+          const SizedBox(height: 12),
+          Card(
+            color: scheme.primaryContainer.withValues(alpha: 0.35),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.info_outline, color: scheme.primary, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'How anonymous booking works (demo)',
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '1. Choose a counsellor/tele-therapist below.\n'
+                    '2. Tap "Request session" and pick mode, time, and topic.\n'
+                    '3. Add an optional note only if you want.\n'
+                    '4. Submit — no name, email, mobile number, or student ID is asked.\n'
+                    '5. You get a private reference code saved only on this device.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.5),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           SegmentedButton<CounsellorRoleFilter>(
             segments: const [

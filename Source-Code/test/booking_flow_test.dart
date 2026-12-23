@@ -15,7 +15,10 @@ void main() {
 
     expect(find.text('Anonymous booking'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(TextButton, 'Book').first);
+    final bookButton = find.widgetWithText(TextButton, 'Book').first;
+    await tester.ensureVisible(bookButton);
+    await tester.pumpAndSettle();
+    await tester.tap(bookButton, warnIfMissed: false);
     await tester.pumpAndSettle();
 
     expect(find.text('Request an anonymous session'), findsOneWidget);

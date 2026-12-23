@@ -98,6 +98,45 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
           const SizedBox(height: 18),
           Card(
+            color: scheme.primaryContainer.withValues(alpha: 0.35),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.privacy_tip_outlined, color: scheme.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'How to book anonymously (demo)',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'No name, email, mobile number, or student ID is needed. This is a private on-device demo.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.4),
+                  ),
+                  const SizedBox(height: 10),
+                  _DemoStep(number: '1', text: 'Tap "Book" and choose a counsellor.'),
+                  _DemoStep(number: '2', text: 'Pick mode, time, and topic (optional note only).'),
+                  _DemoStep(number: '3', text: 'Submit to get a private reference code saved on this device.'),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: widget.onBookTap,
+                    icon: const Icon(Icons.edit_calendar_outlined),
+                    label: const Text('Try anonymous booking'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -278,6 +317,33 @@ class _ActiveRequestCard extends StatelessWidget {
   }
 }
 
+class _DemoStep extends StatelessWidget {
+  final String number;
+  final String text;
+  const _DemoStep({required this.number, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 11,
+            backgroundColor: scheme.primary,
+            foregroundColor: scheme.onPrimary,
+            child: Text(number, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+          ),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(height: 1.35))),
+        ],
+      ),
+    );
+  }
+}
+
 class _FeaturedResourceCard extends StatelessWidget {
   final String title;
   final String category;
@@ -320,5 +386,6 @@ class _FeaturedResourceCard extends StatelessWidget {
     );
   }
 }
+
 
 

@@ -81,92 +81,106 @@ class _AnonymousRequestSheetState extends State<AnonymousRequestSheet> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.only(
-          left: 20,
-          right: 20,
-          bottom: MediaQuery.viewInsetsOf(context).bottom + 20,
-        ),
+        padding: EdgeInsets.only(left: 20, right: 20, top: 8, bottom: bottomInset + 16),
         child: Form(
           key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.discreet ? 'Request a wellness appointment' : 'Request an anonymous session',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'With ${widget.counsellor.displayName} • using alias ${widget.aliasCode}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer.withValues(alpha: 0.45),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    'No name, email, student ID, or phone number is required.',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onPrimaryContainer),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                DropdownButtonFormField<SessionMode>(
-                  initialValue: _mode,
-                  decoration: const InputDecoration(labelText: 'Session mode'),
-                  items: widget.counsellor.sessionModes
-                      .map(
-                        (mode) => DropdownMenuItem<SessionMode>(
-                          value: mode,
-                          child: Text(modeLabels[mode] ?? mode.name),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.discreet ? 'Request a wellness appointment' : 'Request an anonymous session',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'With ${widget.counsellor.displayName} ? using alias ${widget.aliasCode}',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: scheme.primaryContainer.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                      )
-                      .toList(),
-                  onChanged: (value) => setState(() => _mode = value ?? widget.counsellor.sessionModes.first),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _timeSlot,
-                  decoration: const InputDecoration(labelText: 'Preferred time'),
-                  items: widget.counsellor.availabilitySlots
-                      .map((slot) => DropdownMenuItem<String>(value: slot, child: Text(slot)))
-                      .toList(),
-                  onChanged: (value) =>
-                      setState(() => _timeSlot = value ?? widget.counsellor.availabilitySlots.first),
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: _topic,
-                  decoration: const InputDecoration(labelText: 'What would you like help with?'),
-                  items: topicOptions
-                      .map((topic) => DropdownMenuItem<String>(value: topic, child: Text(topic)))
-                      .toList(),
-                  onChanged: (value) => setState(() => _topic = value ?? topicOptions.first),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _noteController,
-                  maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Optional private note',
-                    hintText: 'Share only what feels comfortable',
+                        child: Text(
+                          'No name, email, student ID, or phone number is required. This is a private on-device demo.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onPrimaryContainer),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      DropdownButtonFormField<SessionMode>(
+                        initialValue: _mode,
+                        decoration: const InputDecoration(labelText: 'Session mode'),
+                        items: widget.counsellor.sessionModes
+                            .map(
+                              (mode) => DropdownMenuItem<SessionMode>(
+                                value: mode,
+                                child: Text(modeLabels[mode] ?? mode.name),
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (value) => setState(() => _mode = value ?? widget.counsellor.sessionModes.first),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        initialValue: _timeSlot,
+                        decoration: const InputDecoration(labelText: 'Preferred time'),
+                        items: widget.counsellor.availabilitySlots
+                            .map((slot) => DropdownMenuItem<String>(value: slot, child: Text(slot)))
+                            .toList(),
+                        onChanged: (value) =>
+                            setState(() => _timeSlot = value ?? widget.counsellor.availabilitySlots.first),
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        initialValue: _topic,
+                        decoration: const InputDecoration(labelText: 'What would you like help with?'),
+                        items: topicOptions
+                            .map((topic) => DropdownMenuItem<String>(value: topic, child: Text(topic)))
+                            .toList(),
+                        onChanged: (value) => setState(() => _topic = value ?? topicOptions.first),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _noteController,
+                        maxLines: 3,
+                        decoration: const InputDecoration(
+                          labelText: 'Optional private note',
+                          hintText: 'Share only what feels comfortable',
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(onPressed: _submit, child: const Text('Submit discreet request')),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _submit,
+                  icon: const Icon(Icons.lock_outline),
+                  label: const Text('Submit discreet request'),
                 ),
-                const SizedBox(height: 8),
-              ],
-            ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'You will get a private reference code as confirmation.',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
         ),
       ),
